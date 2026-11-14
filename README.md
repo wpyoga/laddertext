@@ -1,14 +1,22 @@
 # LadderText
 
-LadderText (LT) is a textual representation of PLC Ladder Diagram (LAD) programs.
+LadderText (LT) is a textual language for representing PLC ladder logic.
 
-The main goal is to make ladder programs diffable in git. A side benefit is that LLMs can read and write them easily.
+This repository defines the LadderText language. It is intended to contain the normative language specification, design rationale, examples, and language-conformance fixtures.
 
-The first target is the Siemens S7-200 SMART (Micro/WIN SMART V2.8). Other ladder dialects may follow later.
+Implementations of LadderText—parsers, writers, validators, formatters, PLC project converters, and related tooling—belong in separate projects such as `plctextconv`.
 
-This is an early idea. Nothing here is stable yet.
+## Repository structure
 
-## Files
+- `spec/` — normative LadderText language specification.
+- `design/` — non-normative design notes, rationale, alternatives, and rejected ideas.
+- `examples/` — example LadderText documents. Examples illustrate the specification but do not override it.
+- `tests/` — implementation-independent conformance fixtures, to be added as the specification stabilizes.
 
-- `spec1.md`, `spec_n.md` — the first two specification drafts. They are already out of date in places (mnemonics, branch syntax).
-- `notes/` — summaries of the design discussions, one file per discussion. A later discussion can override an earlier one.
+## Status
+
+LadderText is under active design. Syntax and semantics are not yet stable.
+
+## Specification authority
+
+The documents under `spec/` are normative unless a section explicitly states otherwise. Material under `design/`, `examples/`, and `tests/` is non-normative unless incorporated by reference from the specification.
