@@ -5,3 +5,10 @@ This directory contains non-normative design material: rationale, alternatives c
 Design notes explain *why* the language is shaped a particular way. They do not define LadderText behavior; the normative specification under `spec/` does.
 
 When a design decision becomes stable, record the resulting rule in `spec/` while retaining useful rationale here.
+
+## Contents
+
+- `record.md` — the consolidated design record: the current state of every topic, with its status.
+- `discussions/` — summaries of the individual design discussions, in historical order of topics.
+- `drafts/` — the early specification drafts.
+- `decisions.md` — template for recording significant decisions.
