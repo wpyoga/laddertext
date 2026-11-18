@@ -27,7 +27,7 @@
 - [C] "LT is supposed to be simpler than STL."
 - [C] Initial target: Siemens S7-200 SMART, Micro/WIN SMART **v2.8**.
   - Legacy v2.8 / CPU 0AA0–0AA1 constraints take priority over G2 features.
-  - G2 (V3.1 and later; V3.0 is "V3", §2) and classic S7-200 are also intended.
+  - G2 (V3.1 and later, with V3.0 as a hardware variant; §2) and S7-200 Classic are also intended.
   - Future: S7-1200/1500, IEC 61131-3 LD, Rockwell, Beckhoff/CODESYS, others.
 - [C] Lossless conversion LAD ↔ LT for programs that compile in the native editor (spec1 goal). Exact policy: §19. Non-structurable LAD goes to Grid LT; compile-invalid LAD with a representable structure stays LT (§16).
 - [U] Fundamental tension: LT as a close textual form of the target's LAD, or a higher-level language (arrays, compounds, IEC FUNCTION)? Options:
@@ -46,11 +46,16 @@
 - [O] Siemens STEP 7 docs also say "rung" inside "network". Terminology is not exclusive.
 - [P] "Compound instruction" over "virtual instruction" (the latter implies a VM/ISA). [U] The user said "compound (or virtual?)".
 - [P] "Nested instance" is clearer than Siemens "multi-instance".
-- [C] (user, 2026-11-15) Four families: S7-200 Classic, V2, V3, G2. "From a programming perspective, V3 and G2 are basically equivalent." [U] Whether LT treats V3 as G2.
+- [C] (user, 2026-11-18) Three targets: **S7-200 Classic**, **V2**, **G2**. V3 is a hardware variant of G2: "From a programming perspective, V3 and G2 are basically equivalent."
+  - V3 has a different instruction list. LT does not cater to it now; it can become a sub-variant later.
+  - Siemens expanded the instruction list "almost every one or two point releases even in V2". One target per release would give more than 10 variants, so release-specific instruction lists are sub-variants.
+  - V1 is part of V2. V1.x compatibility is planned for a later sub-variant.
 - [C] (user, 2026-11-15) Nicknames for the S7-200 SMART product generations:
-  - **V2** = the original S7-200 SMART: V1.0, then V2.0 through V2.8 (the final version). V1.0 hardware is compatible through V2.5. A CPU hardware update followed, with firmware V2.6 through V2.8.
-  - **V3** = V3.0, a transitional version. It is physically and electrically compatible with the older ("G1") expansion modules and signal boards; its software is compatible with G2. The user tends to ignore it: it creates special cases and is not popular.
-  - **G2** = the second generation, from V3.1.
+  - **V2** = the original S7-200 SMART: V1.0, then V2.0 through V2.8 (the final version). V1 hardware is the same as V2 hardware (the same order number), and V1.0 firmware can be upgraded to V2.5. Firmware V2.6 through V2.8 needs a newer CPU hardware variant. Both are in the V2 ecosystem. In 2026, "V2" is a backward-looking name.
+  - **V3** = V3.0, a bridge version: V2 hardware (physically and electrically compatible with the older "G1" expansion modules and signal boards) with G2 software. Not popular. LT treats it as a hardware variant of G2 (above).
+  - **G2** = the newer hardware design, from V3.1.
+  - [O, user] Verifiable in the Siemens China website archives (not verified by the assistant).
+  - [O, user] The S7-200 Classic also had an older and a newer design for the expansion module connection, apparently without a clear indication.
 
 ## 3. Architecture and pipeline
 
@@ -196,8 +201,8 @@
 - [P] (assistant, 2026-11-15) Suggestion for the table:
   - the class name is a section header; one declaration per line, one level deeper (the indent unit of the file);
   - `Name Type`, then an optional `// comment` that maps to the comment column of the editor;
-  - names without `#` in the table, as in the editor;
-  - no addresses in LT: the converter computes them from the declaration order and, at import, compares them with the stored addresses (mismatch = error, as for the optimal layout, §19).
+  - [C] (user, 2026-11-18) The names in the table keep `#`: LT uses `#Varname`, so `#` keeps consistency and readability, although it is redundant. One spelling for one name everywhere; a text search for `#Name` finds the declaration and every use. The editor shows the names without `#`, so the converter adds `#` on export to LT and removes it on import.
+- [C] (user, 2026-11-18) No addresses in LT. The editor assigns addresses from the declaration order, with no gaps (user-confirmed). The converter computes them and, at import, compares them with the stored addresses (mismatch = error, as for the optimal layout, §19).
 - [U] spec1 scopes lack STATIC (needed for FB). Declaration syntax `Name : Type` vs `Name Type` is inconsistent across sources.
 
 ### 5.2 Networks
@@ -471,10 +476,12 @@ XNO(Enable)
 - [C] Naming rule (2026-11-15): copy the LAD box label literally, changing it as little as possible; LT is "a textual representation of ladder, first and foremost".
   - `ADD_DI` = LAD box label, copied. `BGN_ITIME` (LAD label), not `BITIM` (STL mnemonic).
   - Invent a name only where LAD has no letter label, e.g. `EQD` ("our own invention"; LAD shows a symbol [O, unverified: `==D`]).
-  - Examples are specific to the S7-200 family (Classic, V2, V3, G2; §2).
+  - Examples are specific to the S7-200 family (Classic, V2, G2; §2).
   - Reference = the **Siemens LAD editor** labels (menu: "Normally Open" `--| |--`, "Normally Closed" `--|/|--`).
   - All instruction names use letters and underscores only; an underscore appears when the LAD label has one (`ADD_DI`) and not in invented names (`EQD`). A digit is permitted when it comes from the LAD label: `ADD_DI(V2)` becomes `ADD_DI_V2`, because `()` is the argument list (§8.1).
   - Branch markers are not instructions, so they stay symbolic (§6.2).
+  - STL mnemonics are not used (S7-300/400 `A`/`AN`/`O`/`ON`/`FP`/`FN`; S7-200 `LD`/`LDN`/`EU`/`ED`): "they encode STL logic and not ladder logic" (user, 2026-11-18).
+- [C] (user, 2026-11-18) Contact set: `XNO`/`XNC` (NO/NC), `XNOI`/`XNCI` (NO/NC immediate), `P()`/`N()` (edge up/down).
 - [C] `XNO(bit)` = normally open, true when bit = 1; `XNC(bit)` = normally closed, true when bit = 0. These are logical tests, not physical wiring.
 - [C] "Inversion is NOT": `NOT()` inverts power flow. The form `NOT()` is decided (2026-11-15).
 - [C] `OUT(bit)` = output coil ("Use `OUT()` for coil output"), not `=(...)`.
@@ -776,6 +783,7 @@ Parked (marker-based design; superseded by recognition, kept for later):
   - Reverse path is symmetric.
 - Generic core + target extensions (no universal AST: it ends up huge or lowest-common-denominator).
 - Target profiles, e.g. `S7-200-SMART-v2.8`, `S7-200-SMART-v3` (= G2, §2), `S7-200`, `IEC-LAD`.
+  - [C] (2026-11-18) The S7-200 family targets are S7-200 Classic, V2 and G2 (§2). Release-specific instruction lists are sub-variants.
   - A profile defines instructions, signatures, operand/address types, placement, network restrictions, power flow, POU types, symbol rules, extensions.
   - Illustrative `target = s7-200-smart` / `profile = 2.8` / `cpu = ST40`.
   - Restate SMART rules as profile rules: "The S7-200 SMART LT profile requires the first instruction in a Network to be a contact, except for permitted standalone instructions such as NEXT." Replaced 2026-11-15 by the left-rail property of the instruction type (§9.1): `SCR`, `SCRE`, `LBL` and `NEXT` must connect directly to the rail.
@@ -987,7 +995,7 @@ Parked (marker-based design; superseded by recognition, kept for later):
 - Blocks compile to STL; compiled STL uses offsets/literals, not symbol names.
 - Invalid LAD is kept as the editor representation without compiled data.
 - SMART V3 (here = G2, §2) project = encrypted ZIP containing XML/binary: `MAIN.poubin`, `SBR_0.poubin`, `INT_0.poubin`, `FB_0.poubin`; symbols/UDTs/allocator stored separately.
-- `.poubin` compiled streams are nearly identical across SMART V1/V2/V3 and Micro/WIN v4 SP9.
+- `.poubin` compiled streams are nearly identical across SMART V1/V2/V3 (software versions; V1 and V2 = the V2 target, V3.x = G2, §2) and Micro/WIN v4 SP9.
 - Adding instructions grew the STL stream by ~100 B and the executable by ~11 B.
 
 ### A.3 Network-comment carriers by vendor (documentation survey, nothing validated)
