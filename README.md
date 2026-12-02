@@ -4,19 +4,19 @@ LadderText (LT) is a textual language for representing PLC ladder logic.
 
 The main goal is to make ladder programs diffable in git and easy to review. A side benefit is that LLMs can read and write them easily. The first target is the Siemens S7-200 SMART family; other PLC families may follow.
 
-This repository defines the LadderText language. It is intended to contain the normative language specification, design rationale, examples, and language-conformance fixtures.
+This repository defines the LadderText language. It is intended to contain the ==normative==%%what is normative?%% language specification, design rationale, examples, and ==language-conformance fixtures==%%what is this?%%.
 
 Implementations of LadderText—parsers, writers, validators, formatters, PLC project converters, and related tooling—belong in separate projects such as `plctextconv`.
 
 ## Status
 
-LadderText is under active design. Syntax and semantics are not yet stable, and the normative specification under `spec/` is still a set of placeholders.
+LadderText is under active design. Syntax and semantics are not yet stable, and the ==normative== specification under `spec/` is still a set of placeholders.
 
-The current state of the design is in [`design/record.md`](design/record.md). Start there. It tags every point as confirmed, proposed, observed, or open, and it lists the open items that must be decided before a formal grammar.
+The current state of the design is in [`design/record.md`](design/record.md). It tags every point as confirmed, proposed, observed, or open, and it lists the open items that must be decided before a formal grammar.
 
 ## History
 
-The design has been discussed since September 2026:
+The language idea has been mulled over since mid-2026 and the design has been discussed since September 2026:
 
 - **September 2026** — the idea and the first two specification drafts (`design/drafts/`), then contact and coil mnemonics, branch notation, and target-specific placement rules.
 - **October 2026** — several rounds on branch syntax, invalid LAD and Grid LT, symbols and the project layer, calls and compiler directives, compound instructions, and the data model.
@@ -26,9 +26,9 @@ Each discussion is summarized in [`design/discussions/`](design/discussions/). T
 
 ## Use of AI
 
-The design discussions were held with AI assistants, mainly ChatGPT, and later Claude. The AI assistants proposed alternatives, analyzed them, and wrote much of the text in this repository, including the discussion summaries and the design record.
+The design discussions were held with AI assistants, initially (and mainly) ChatGPT, and later Claude. The AI assistants proposed alternatives, analyzed them, and wrote much of the text in this repository, including the discussion summaries and the design record.
 
-All design decisions were made by the author. Points that the author did not explicitly confirm are tagged as proposed or open in the design record. AI-written text can still contain errors; please report anything that looks wrong.
+All design decisions were made by me. Points that I did not explicitly confirm are tagged as proposed or open in the design record. I have manually reviewed the AI output, but it can still contain errors; please report any problem as an issue.
 
 ## Repository structure
 

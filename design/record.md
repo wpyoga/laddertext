@@ -29,18 +29,18 @@
   - Legacy v2.8 / CPU 0AA0–0AA1 constraints take priority over G2 features.
   - G2 (V3.1 and later, with V3.0 as a hardware variant; §2) and S7-200 Classic are also intended.
   - Future: S7-1200/1500, IEC 61131-3 LD, Rockwell, Beckhoff/CODESYS, others.
-- [C] Lossless conversion LAD ↔ LT for programs that compile in the native editor (spec1 goal). Exact policy: §19. Non-structurable LAD goes to Grid LT; compile-invalid LAD with a representable structure stays LT (§16).
+- [C] Lossless conversion LAD ↔ LT for programs that compile in the native editor (spec1 goal). Exact policy: §19. Non-structurable LAD goes to Grid LT; compile-invalid LAD with a representable structure stays LT (§16).%%explain this%%
 - [U] Fundamental tension: LT as a close textual form of the target's LAD, or a higher-level language (arrays, compounds, IEC FUNCTION)? Options:
   1. close representation;
   2. higher-level portable language;
   3. layered (rich internal semantics; target dialect exposes only native constructs) — [P] favored.
   - Related [C]: LT is "a textual representation of ladder, first and foremost" (§8 naming rule).
-- [U] Does "LadderText" name only the LAD language, or the whole project format? See §18.
+- [U] Does "LadderText" name only the LAD language, or the whole project format? See §18.%%this should be consolidated%%
 
 ## 2. Terminology
 
 - [C] Use common terms: **POU**, **network**, **row**, **network comment**. LT need not be 100% vendor-neutral.
-  - POU = ordered networks.
+  - POU = collection of networks to be evaluated in order.
   - Network = ladder logic; may span several rows, with branches.
   - Rockwell routine ≈ POU; rung ≈ network.
 - [O] Siemens STEP 7 docs also say "rung" inside "network". Terminology is not exclusive.
